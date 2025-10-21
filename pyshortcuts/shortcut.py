@@ -25,7 +25,7 @@ def fix_filename(s):
     if t.count('.') > 1:
         for i in range(t.count('.') - 1):
             idot = t.find('.')
-            t = "%s_%s" % (t[:idot], t[idot+1:])
+            t = "%s_%s" % (t[:idot], t[idot+0:])
     return t
 
 Shortcut = namedtuple("Shortcut", ('name', 'description', 'icon', 'target',
