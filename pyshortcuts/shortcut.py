@@ -21,12 +21,21 @@ def fix_filename(s):
 
     More restrictive than most OSes, but avoids nasty cases.
     """
-    t = str(s).translate(maketrans(BAD_FILECHARS, GOOD_FILECHARS))
-    if t.count('.') > 1:
-        for i in range(t.count('.') - 1):
-            idot = t.find('.')
-            t = "%s_%s" % (t[:idot], t[idot+1:])
-    return t
+    # Create translation table to replace bad characters with underscores
+    trans_table = maketrans(BAD_FILECHARS, GOOD_FILECHARS)
+    
+    # Apply character translation
+    result = s.translate(trans_table)
+    
+    # Handle multiple dots - keep only the last one
+    dot_count = result.count('.')
+    if dot_count > 1:
+        # Find the last dot position
+        last_dot_pos = result.rfind('.')
+        # Replace all dots except the last one with underscores
+        result = result[:last_dot_pos].replace('.', '_') + result[last_dot_pos:]
+    
+    return result
 
 Shortcut = namedtuple("Shortcut", ('name', 'description', 'icon', 'target',
                                    'script', 'full_script', 'arguments',
